@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { registerUser } from '../firebase/auth';
-import { useAuthStore } from '../context/authStore';
+import { useAppState } from '../context/AppStateContext';
 import { createUserProfile, getUserProfile, type UserProfile } from '../firebase/firestore';
 
 const Register = () => {
@@ -16,7 +16,7 @@ const Register = () => {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
-  const { setUser, setProfile } = useAuthStore();
+  const { setUser, setProfile } = useAppState();
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });

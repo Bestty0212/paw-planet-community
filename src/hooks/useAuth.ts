@@ -1,25 +1,25 @@
 import { useEffect } from 'react';
 import { onAuthStateChanged } from 'firebase/auth';
 import { auth } from '../firebase/config';
-import { useAuthStore } from '../context/authStore';
+import { useAppState } from '../context/AppStateContext';
 import { getUserProfile } from '../firebase/firestore';
 
 export const useAuth = () => {
-  const { setUser, setProfile } = useAuthStore();
+  const { setUser, setProfile, setDogs } = useAppState();
 
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, async (user) => {
       if (user) {
         setUser(user);
-        // Load user profile
         const profile = await getUserProfile(user.uid);
         setProfile(profile);
       } else {
         setUser(null);
         setProfile(null);
+        setDogs([]);
       }
     });
 
     return () => unsubscribe();
-  }, [setUser, setProfile]);
+  }, [setUser, setProfile, setDogs]);
 };

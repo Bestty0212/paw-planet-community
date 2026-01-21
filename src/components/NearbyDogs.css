@@ -1,0 +1,79 @@
+.nearby-dogs {
+  max-width: 420px;
+}
+
+.nearby-dogs__title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #8b7355;
+  margin-bottom: 1rem;
+}
+
+.nearby-dogs__list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.nearby-dogs__item {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  padding: 0.875rem 1rem;
+  background: #fff;
+  border: 1px solid #e8e4dd;
+  border-radius: 1rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  transition: box-shadow 0.2s, border-color 0.2s;
+}
+
+.nearby-dogs__item:hover {
+  border-color: #d4a574;
+  box-shadow: 0 2px 8px rgba(212, 165, 116, 0.15);
+}
+
+.nearby-dogs__icon {
+  flex-shrink: 0;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.nearby-dogs__info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.nearby-dogs__name {
+  font-weight: 600;
+  color: #333;
+}
+
+.nearby-dogs__breed {
+  font-size: 0.8125rem;
+  color: #6b7280;
+}
+
+.nearby-dogs__location {
+  flex-shrink: 0;
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.nearby-dogs__distance {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #8b7355;
+}
+
+.nearby-dogs__park {
+  font-size: 0.75rem;
+  color: #9ca3af;
+}

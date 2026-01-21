@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import type { Post } from '../firebase/firestore';
 import { formatDate } from '../utils/formatDate';
-import { useAuthStore } from '../context/authStore';
+import { useAppState } from '../context/AppStateContext';
 import { toggleLike } from '../firebase/firestore';
 import { useState } from 'react';
 
@@ -11,7 +11,7 @@ interface PostCardProps {
 }
 
 const PostCard = ({ post, onUpdate }: PostCardProps) => {
-  const { user } = useAuthStore();
+  const { user } = useAppState();
   const [isLiked, setIsLiked] = useState(post.likes?.includes(user?.uid || '') || false);
   const [likeCount, setLikeCount] = useState(post.likes?.length || 0);
   const [isLiking, setIsLiking] = useState(false);

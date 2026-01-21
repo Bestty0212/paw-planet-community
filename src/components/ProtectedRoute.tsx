@@ -1,12 +1,12 @@
 import { Navigate } from 'react-router-dom';
-import { useAuthStore } from '../context/authStore';
+import { useAppState } from '../context/AppStateContext';
 
 interface ProtectedRouteProps {
   children: React.ReactNode;
 }
 
 const ProtectedRoute = ({ children }: ProtectedRouteProps) => {
-  const { user } = useAuthStore();
+  const { user } = useAppState();
 
   if (!user) {
     return <Navigate to="/login" replace />;

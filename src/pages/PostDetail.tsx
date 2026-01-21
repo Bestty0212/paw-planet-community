@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import type { Post, Comment } from '../firebase/firestore';
 import { getPost, addComment, deletePost, toggleLike } from '../firebase/firestore';
-import { useAuthStore } from '../context/authStore';
+import { useAppState } from '../context/AppStateContext';
 import { formatDate } from '../utils/formatDate';
 import LoadingSpinner from '../components/LoadingSpinner';
 import EmptyState from '../components/EmptyState';
@@ -10,7 +10,7 @@ import EmptyState from '../components/EmptyState';
 const PostDetail = () => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
-  const { user } = useAuthStore();
+  const { user } = useAppState();
   const [post, setPost] = useState<Post | null>(null);
   const [loading, setLoading] = useState(true);
   const [commentText, setCommentText] = useState('');

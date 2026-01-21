@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { useAuthStore } from '../context/authStore';
+import { useAppState } from '../context/AppStateContext';
 import type { UserProfile } from '../firebase/firestore';
 import { getUserPosts, updateUserProfile } from '../firebase/firestore';
 import { uploadImage } from '../firebase/storage';
@@ -11,7 +11,7 @@ import EmptyState from '../components/EmptyState';
 import { updateUserProfile as updateAuthProfile } from '../firebase/auth';
 
 const Profile = () => {
-  const { user, profile, setProfile } = useAuthStore();
+  const { user, profile, setProfile } = useAppState();
   const navigate = useNavigate();
   const [posts, setPosts] = useState<Post[]>([]);
   const [loading, setLoading] = useState(true);

@@ -1,15 +1,16 @@
 import { Link, useNavigate } from 'react-router-dom';
-import { useAuthStore } from '../context/authStore';
+import { useAppState } from '../context/AppStateContext';
 import { logoutUser } from '../firebase/auth';
 
 const Layout = ({ children }: { children: React.ReactNode }) => {
-  const { user, profile } = useAuthStore();
+  const { user, profile, setUser, setProfile, setDogs } = useAppState();
   const navigate = useNavigate();
 
   const handleLogout = async () => {
     await logoutUser();
-    useAuthStore.getState().setUser(null);
-    useAuthStore.getState().setProfile(null);
+    setUser(null);
+    setProfile(null);
+    setDogs([]);
     navigate('/login');
   };
 

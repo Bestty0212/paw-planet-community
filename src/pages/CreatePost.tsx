@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { useAuthStore } from '../context/authStore';
+import { useAppState } from '../context/AppStateContext';
 import { createPost } from '../firebase/firestore';
 import { uploadImage } from '../firebase/storage';
 import ImageUpload from '../components/ImageUpload';
@@ -11,7 +11,7 @@ interface ImageFile {
 }
 
 const CreatePost = () => {
-  const { user, profile } = useAuthStore();
+  const { user, profile } = useAppState();
   const navigate = useNavigate();
   const [content, setContent] = useState('');
   const [images, setImages] = useState<ImageFile[]>([]);
